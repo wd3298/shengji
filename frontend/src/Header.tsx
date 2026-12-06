@@ -1,7 +1,9 @@
 import * as React from "react";
 import GameMode from "./GameMode";
 import GameStatisticsButton from "./GameStatisticsButton";
+import WinnerBoardButton from "./WinnerBoardButton";
 import SettingsButton from "./SettingsButton";
+import VoiceButton from "./VoiceButton";
 import { GameModeSettings } from "./gen-types";
 
 import type { JSX } from "react";
@@ -18,6 +20,8 @@ const Header = (props: IProps): JSX.Element => (
       &nbsp;
       <SettingsButton />
       <GameStatisticsButton />
+      <WinnerBoardButton />
+      <VoiceButton />
     </h1>
     {props.chatLink !== undefined && props.chatLink !== null ? (
       <p>

@@ -1,9 +1,10 @@
 import * as React from "react";
 import gameStatistics, { GameStatistics } from "./state/GameStatistics";
 import settings, { Settings } from "./state/Settings";
-import { GameState } from "./gen-types";
+import { GameState, RoomWinnerBoard } from "./gen-types";
 import { Message } from "./ChatMessage";
 import { State, combineState, noPersistence } from "./State";
+import { VoiceState } from "./voice";
 import {
   stringLocalStorageState,
   numberLocalStorageState,
@@ -19,11 +20,13 @@ export interface AppState {
   roomName: string;
   name: string;
   gameState: GameState | null;
+  winnerBoard: RoomWinnerBoard | null;
   headerMessages: string[];
   errors: string[];
   messages: Message[];
   confetti: string | null;
   changeLogLastViewed: number;
+  voice: VoiceState;
 }
 
 const appState: State<AppState> = combineState({
@@ -35,10 +38,14 @@ const appState: State<AppState> = combineState({
   name: stringLocalStorageState("name"),
   changeLogLastViewed: numberLocalStorageState("change_log_last_viewed"),
   gameState: noPersistence<GameState | null>(() => null),
+  // The room's winner board comes from the server; it is shared by the
+  // whole room, so it is deliberately not persisted in localStorage.
+  winnerBoard: noPersistence<RoomWinnerBoard | null>(() => null),
   headerMessages: noPersistence<string[]>(() => []),
   errors: noPersistence<string[]>(() => []),
   messages: noPersistence<Message[]>(() => []),
   confetti: noPersistence<string | null>(() => null),
+  voice: noPersistence<VoiceState>(() => ({ link: null, in_voice: [] })),
 });
 
 interface Context {

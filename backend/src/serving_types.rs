@@ -54,6 +54,31 @@ pub enum UserMessage {
     Beep,
     ReadyCheck,
     Ready,
+    /// Clear one period's winner-board pool in this room. Only that
+    /// period's standings are reset; the champions wall is never cleared.
+    ClearWinnerBoard {
+        period: shengji_core::winner_board::PeriodKind,
+    },
+    /// Merge one player's board entry into another's (after a name change).
+    /// `keep_name` survives; `merge_name` is folded into it and removed.
+    MergeWinnerBoard {
+        keep_name: String,
+        merge_name: String,
+    },
+    /// Undo the most recent winner-board merge in this room
+    /// (last-in-first-out). Only the latest merge can be undone.
+    UndoWinnerBoardMerge,
+    /// Set this room's voice-chat link (a Google Meet link, pasted by a
+    /// player). Anyone may set it; it is pinned for the whole room.
+    SetVoiceLink {
+        link: String,
+    },
+    /// Clear this room's voice-chat link (ends the voice session).
+    ClearVoiceLink,
+    /// Mark the sender as in or out of the room's voice chat.
+    SetInVoice {
+        in_voice: bool,
+    },
 }
 
 #[derive(Clone, Serialize)]

@@ -1,6 +1,6 @@
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
-use shengji_core::{game_state, interactive};
+use shengji_core::{game_state, interactive, winner_board::RoomWinnerBoard};
 
 pub mod wasm_rpc;
 
@@ -30,6 +30,17 @@ pub enum GameMessage {
     },
     Kicked {
         target: String,
+    },
+    WinnerBoard {
+        board: RoomWinnerBoard,
+    },
+    /// Optional voice chat for the room (manual Google Meet, issue #521):
+    /// the room's voice-chat link, if one is set, and the names of the
+    /// players currently in voice chat. Broadcast on join and whenever
+    /// the link or the in-voice list changes.
+    Voice {
+        link: Option<String>,
+        in_voice: Vec<String>,
     },
 }
 

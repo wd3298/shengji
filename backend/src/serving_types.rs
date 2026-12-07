@@ -79,6 +79,11 @@ pub enum UserMessage {
     SetInVoice {
         in_voice: bool,
     },
+    /// Settle the current session's winner-board points (manual
+    /// "Settle tonight"). Awards 2/1/0 by each player's latest-known
+    /// level; a no-op when nothing new has been played since the last
+    /// settle.
+    SettleWinnerBoard,
 }
 
 #[derive(Clone, Serialize)]
